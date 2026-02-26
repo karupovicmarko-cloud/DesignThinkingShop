@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DesignThinkingShop – UX Metrics Dashboard</title>
+
+    <!-- Font Awesome (icons) - uklonjen integrity da ikonice rade bez problema -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </div>
+          <div class="brand__text">
+            <div class="brand__title">DesignThinkingShop</div>
+            <div class="brand__subtitle">
+              UX Metrics & Recommendations Dashboard (demo)
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label class="control">
+            <span class="control__label"
+              ><i class="fa-solid fa-building"></i> Webshop</span
+            >
+            <select
+              id="shopSelect"
+              class="control__input"
+              aria-label="Izaberi webshop"
+            ></select>
+          </label>
+          <!-- Random dugme uklonjeno -->
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero__left">
+          <h1 id="shopName">—</h1>
+          <p id="shopTagline" class="muted">—</p>
+
+          <div class="badges" id="shopBadges"></div>
+
+          <div class="meta">
+            <div class="meta__item">
+              <i class="fa-regular fa-calendar"></i>
+              <span id="reportPeriod">Period: —</span>
+            </div>
+            <div class="meta__item">
+              <i class="fa-solid fa-globe"></i>
+              <span id="shopRegion">Region: —</span>
+            </div>
+            <div class="meta__item">
+              <i class="fa-solid fa-layer-group"></i>
+              <span id="shopCategory">Kategorija: —</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__right card">
+          <div class="card__title">
+            <i class="fa-solid fa-circle-info"></i>
+            Sažetak
+          </div>
+          <p id="shopSummary" class="card__text">—</p>
+          <div class="divider"></div>
+          <div class="mini-list" id="keyInsights"></div>
+        </div>
+      </section>
+
+      <section class="kpis">
+        <div class="kpi card">
+          <div class="kpi__icon"><i class="fa-solid fa-users"></i></div>
+          <div class="kpi__meta">
+            <div class="kpi__label">Mesečni saobraćaj</div>
+            <div class="kpi__value" id="kpiTraffic">—</div>
+            <div class="kpi__hint muted" id="kpiTrafficHint">—</div>
+          </div>
+        </div>
+
+        <div class="kpi card">
+          <div class="kpi__icon">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+          </div>
+          <div class="kpi__meta">
+            <div class="kpi__label">Konverzija</div>
+            <div class="kpi__value" id="kpiConversion">—</div>
+            <div class="kpi__hint muted" id="kpiConversionHint">—</div>
+          </div>
+        </div>
+
+        <div class="kpi card">
+          <div class="kpi__icon">
+            <i class="fa-solid fa-basket-shopping"></i>
+          </div>
+          <div class="kpi__meta">
+            <div class="kpi__label">Napuštanje korpe</div>
+            <div class="kpi__value" id="kpiAbandonment">—</div>
+            <div class="kpi__hint muted" id="kpiAbandonmentHint">—</div>
+          </div>
+        </div>
+
+        <div class="kpi card">
+          <div class="kpi__icon"><i class="fa-solid fa-coins"></i></div>
+          <div class="kpi__meta">
+            <div class="kpi__label">Prosečna korpa (AOV)</div>
+            <div class="kpi__value" id="kpiAOV">—</div>
+            <div class="kpi__hint muted" id="kpiAOVHint">—</div>
+          </div>
+        </div>
+
+        <div class="kpi card">
+          <div class="kpi__icon"><i class="fa-solid fa-stopwatch"></i></div>
+          <div class="kpi__meta">
+            <div class="kpi__label">Brzina (LCP)</div>
+            <div class="kpi__value" id="kpiLCP">—</div>
+            <div class="kpi__hint muted" id="kpiLCPHint">—</div>
+          </div>
+        </div>
+
+        <div class="kpi card">
+          <div class="kpi__icon"><i class="fa-solid fa-face-smile"></i></div>
+          <div class="kpi__meta">
+            <div class="kpi__label">CSAT / NPS</div>
+            <div class="kpi__value" id="kpiSatisfaction">—</div>
+            <div class="kpi__hint muted" id="kpiSatisfactionHint">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <div class="card__title">
+            <i class="fa-solid fa-filter"></i>
+            Funnel kupovine
+          </div>
+          <div class="chart-wrap">
+            <canvas id="funnelChart" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__title">
+            <i class="fa-solid fa-chart-line"></i>
+            Trend konverzije (12 meseci)
+          </div>
+          <div class="chart-wrap">
+            <canvas id="conversionChart" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__title">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            Udeo uređaja
+          </div>
+          <div class="chart-wrap">
+            <canvas id="deviceChart" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__title">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Glavni razlozi odustajanja (checkout)
+          </div>
+          <div class="chart-wrap">
+            <canvas id="dropoffChart" height="220"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="card">
+          <div class="card__title">
+            <i class="fa-solid fa-comments"></i>
+            User feedback (izmišljeni)
+          </div>
+          <div id="feedbackList" class="list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card__title">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Preporuke za unapređenje (Design Thinking)
+          </div>
+          <div id="recommendationsList" class="list"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="muted">
+          Demo aplikacija za projekat “Optimizacija procesa online kupovine
+          korišćenjem Design Thinkinga”.
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
